@@ -1,5 +1,5 @@
 * {
-    margin: 0;  
+    margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
@@ -23,23 +23,23 @@ header h1 span {
 
 .hero {
     display: flex;
-    margin: 45px ;
+    margin: 45px;
 
 }
 
-.hero .minText {
+.content-hero .minText {
     font-size: 15px;
     color: #7356D8;
     font-weight: bold;
 }
 
-.hero h2 {
+.content-hero h2 {
     font-size: 30px;
     color: #333;
     margin-bottom: 10px;
 }
 
-.hero p {
+.content-hero p {
     font-size: 14px;
     color: #666;
     margin-bottom: 20px;
