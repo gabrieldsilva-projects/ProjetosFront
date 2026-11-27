@@ -1,0 +1,46 @@
+* {
+    margin: 0;  
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background-color: #ffff;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    color: #333;
+    font-size: 24px;
+}
+
+header h1 span {
+    color: #7356D8;
+}
+
+
+.hero {
+    display: flex;
+    margin: 45px ;
+
+}
+
+.hero .minText {
+    font-size: 15px;
+    color: #7356D8;
+    font-weight: bold;
+}
+
+.hero h2 {
+    font-size: 30px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
