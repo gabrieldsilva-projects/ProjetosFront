@@ -1,60 +1,143 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow, organizador de tarefas pessoais e profissionais.">
     <title>TaskFlow</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
     <header>
-        <h1>Task<span>Flow.</span></h1>
+        <p class="brand">Task<span>Flow.</span></p>
     </header>
 
-    <section class="hero">
+    <section class="hero" aria-labelledby="page-title">
         <div class="content-hero">
-            <p class="minText">
-                UM PASSO DE CADA VEZ
-            </p>
-            <h2>Vamos fazer o dia acontecer!</h2>
+            <p class="minText">Um passo de cada vez</p>
+            <h1 id="page-title">Vamos fazer o dia acontecer!</h1>
             <p>Organize suas prioridades e abra espaço para o que importa.</p>
         </div>
     </section>
 
+    <!-- Área de tarefas -->
     <main>
-        <section class="task-container">
-            <div class="title">
-                <h3>Minhas Tarefas</h3>
-        
-            </div>
-            <div class="option">
-                <button>Todas</button>
-                <button>Pendentes</button>
-                <button>Concluidas</button>
-            </div>
-            <div class="tasks">
-                <div class="content-task">
-                    <input type="checkbox" name="" id="">
-                    <p class="text-task">Exemplo de tarefa</p>
+        <div class="container">
+            <section class="task-container" aria-labelledby="task-title">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="task-title">Minhas tarefas</h2>
+                        <p>5 tarefas para hoje · 5 pendentes</p>
+                    </div>
                 </div>
-
-                <div class="content-task">
-                    <input type="checkbox" name="" id="">
-                    <p class="text-task">Exemplo de tarefa</p>
+                <div class="task-toolbar">
+                    <div class="option" aria-label="Filtrar tarefas">
+                        <button type="button" aria-pressed="true">Todas</button>
+                        <button type="button" aria-pressed="false">Pendentes</button>
+                        <button type="button" aria-pressed="false">Concluídas</button>
+                    </div>
+                    <span class="task-filter-label">Filtrar</span>
                 </div>
-
-                <div class="content-task">
-                    <input type="checkbox" name="" id="">
-                    <p class="text-task">Exemplo de tarefa</p>
+                <div class="task-group-heading">
+                    <h3>A fazer</h3>
+                    <span>5</span>
                 </div>
-            </div>
-        </section>
-
-        <section class="forms">
-            
-        </section>
+                <ul class="tasks" aria-label="Tarefas a fazer">
+                    <li class="content-task">
+                        <input type="checkbox" name="task-1" id="task-1">
+                        <div class="task-details">
+                            <label class="text-task" for="task-1">Revisar proposta do novo projeto</label>
+                            <p class="task-meta"><span>Trabalho</span><span>2 de 4 subtarefas</span></p>
+                        </div>
+                        <span class="task-priority priority-high">Alta</span>
+                        <time class="task-time" datetime="10:00">10:00</time>
+                    </li>
+                    <li class="content-task">
+                        <input type="checkbox" name="task-2" id="task-2">
+                        <div class="task-details">
+                            <label class="text-task" for="task-2">Planejar os conteúdos da semana</label>
+                            <p class="task-meta"><span>Trabalho</span><span>Calendário de novembro</span></p>
+                        </div>
+                        <span class="task-priority priority-high">Alta</span>
+                        <time class="task-time" datetime="11:30">11:30</time>
+                    </li>
+                    <li class="content-task">
+                        <input type="checkbox" name="task-3" id="task-3">
+                        <div class="task-details">
+                            <label class="text-task" for="task-3">Ler 20 páginas de um livro</label>
+                            <p class="task-meta"><span>Pessoal</span><span>Um pequeno hábito, todos os dias</span></p>
+                        </div>
+                        <span class="task-priority priority-low">Baixa</span>
+                        <time class="task-time" datetime="14:00">14:00</time>
+                    </li>
+                    <li class="content-task">
+                        <input type="checkbox" name="task-4" id="task-4">
+                        <div class="task-details">
+                            <label class="text-task" for="task-4">Estudar 30 minutos de inglês</label>
+                            <p class="task-meta"><span>Estudos</span><span>Revisar vocabulário da unidade 4</span></p>
+                        </div>
+                        <span class="task-priority priority-medium">Média</span>
+                        <time class="task-time" datetime="16:00">16:00</time>
+                    </li>
+                    <li class="content-task">
+                        <input type="checkbox" name="task-5" id="task-5">
+                        <div class="task-details">
+                            <label class="text-task" for="task-5">Organizar as finanças do mês</label>
+                            <p class="task-meta"><span>Pessoal</span><span>Conferir despesas e assinaturas</span></p>
+                        </div>
+                        <span class="task-priority priority-medium">Média</span>
+                        <time class="task-time" datetime="18:00">18:00</time>
+                    </li>
+                </ul>
+            </section>
+            <section class="forms" aria-labelledby="form-title">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="form-title">Adicionar tarefa</h2>
+                        <p>Tire suas ideias do papel. Comece por aqui.</p>
+                    </div>
+                </div>
+                <form id="task-form">
+                    <div class="form-field">
+                        <label for="task-title-input">Título da tarefa <span aria-hidden="true">*</span></label>
+                        <input type="text" id="task-title-input" name="title" placeholder="O que você precisa fazer?" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="task-description">Descrição</label>
+                        <textarea id="task-description" name="description" placeholder="Adicione mais detalhes (opcional)"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="task-priority">Prioridade</label>
+                            <select id="task-priority" name="priority">
+                                <option value="baixa">Baixa</option>
+                                <option value="media" selected>Média</option>
+                                <option value="alta">Alta</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="task-time">Horário</label>
+                            <input type="time" id="task-time" name="time">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="task-project">Projeto</label>
+                        <select id="task-project" name="project">
+                            <option value="">Selecionar projeto</option>
+                            <option value="pessoal">Pessoal</option>
+                            <option value="trabalho">Trabalho</option>
+                            <option value="estudos">Estudos</option>
+                        </select>
+                    </div>
+                    <button type="submit"><span aria-hidden="true">+</span> Adicionar tarefa</button>
+                    <p class="form-note"><span aria-hidden="true">*</span> Campo obrigatório</p>
+                </form>
+            </section>
+        </div>
     </main>
 </body>
 
